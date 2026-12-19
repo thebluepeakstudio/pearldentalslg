@@ -481,9 +481,18 @@ p {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(1.25rem, 3.5vw, 3rem);
+  grid-template-columns: 0.92fr 1.18fr;
+  gap: clamp(1.1rem, 3vw, 2.25rem);
   align-items: center;
+  height: 100%;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
   height: 100%;
 }
 
@@ -521,6 +530,7 @@ p {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 0.85rem 1.35rem;
 }
 
@@ -557,6 +567,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.95rem;
 }
 
@@ -579,35 +590,65 @@ p {
 
 .hero-visual {
   position: relative;
+  width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
+  overflow: visible;
+}
+
+.hero-media {
+  position: relative;
+  width: min(100%, calc(100dvh - var(--nav-h) - 3.25rem));
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 1081px) {
+  .hero-visual {
+    container-type: size;
+  }
+
+  .hero-media {
+    width: min(100cqw, 100cqh, calc(100dvh - var(--nav-h) - 3.25rem));
+  }
 }
 
 .hero-tooth {
   position: relative;
   z-index: 1;
-  width: auto;
-  max-width: 100%;
-  height: min(100%, calc(100dvh - var(--nav-h) - 4.5rem));
-  max-height: min(100%, calc(100dvh - var(--nav-h) - 4.5rem));
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   background: transparent;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.12));
+}
+
+video.hero-tooth {
+  display: block;
+  pointer-events: none;
 }
 
 .hero-chips {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.35rem;
+  bottom: 1.15rem;
+  z-index: 4;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
   justify-content: center;
   padding: 0 0.5rem;
+  pointer-events: none;
+}
+
+.hero-chip {
+  pointer-events: auto;
 }
 
 .hero-chip {
@@ -622,6 +663,7 @@ p {
   font-size: 0.82rem;
   font-weight: 550;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
 }
 
 .hero-chip-call {
@@ -2666,14 +2708,18 @@ p {
   }
 
   .hero-grid {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 1.5rem;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 1.25rem;
     height: auto;
     align-items: center;
   }
 
   .hero-copy h1 {
     font-size: clamp(2rem, 4.2vw, 2.75rem);
+  }
+
+  .hero-copy {
+    height: auto;
   }
 
   .hero-features {
@@ -2696,18 +2742,25 @@ p {
     min-height: 340px;
   }
 
+  .hero-media {
+    width: min(100%, min(62vh, 560px));
+    height: auto;
+    max-height: none;
+  }
+
   .hero-tooth {
-    width: auto;
-    max-width: 100%;
-    height: min(52vh, 420px);
-    max-height: min(52vh, 420px);
+    width: 100%;
+    height: auto;
+    max-height: min(62vh, 560px);
+    aspect-ratio: 1 / 1;
   }
 
   .hero-chips {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0.25rem;
+    bottom: 0.65rem;
+    z-index: 4;
     flex-wrap: wrap;
     flex-direction: row;
     justify-content: center;
@@ -2987,10 +3040,22 @@ p {
     height: auto;
   }
 
+  .hero-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
   .hero-tooth {
     height: auto;
-    max-height: 48vh;
-    width: min(100%, 360px);
+    max-height: 58vh;
+    width: min(100%, 480px);
+    aspect-ratio: 1 / 1;
   }
 
   .hero-visual {
@@ -3010,6 +3075,7 @@ p {
     flex-wrap: nowrap;
     gap: 0.45rem;
     padding: 0;
+    z-index: auto;
   }
 
   .hero-chip {

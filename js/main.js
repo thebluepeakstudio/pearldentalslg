@@ -13,6 +13,12 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  const heroVideo = document.querySelector("video.hero-tooth");
+  if (heroVideo && reduceMotion) {
+    heroVideo.pause();
+    heroVideo.removeAttribute("autoplay");
+  }
+
   const onScroll = () => {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 12);
